@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <script src="config.js" defer></script>
+  <script src="index.js" defer></script>
+  <title>Заказы – Цветочный магазин</title>
+</head>
+
+<body app-theme="light">
+  <header id="tm-app-header">
+    <div>
+      <p class="shop-name">Цветочный магазин</p>
+      <h1 id="tm-app-name">Заказы</h1>
+    </div>
+
+    <div id="tm-app-header-right-block">
+      <div class="working-date">
+        <span>Рабочая дата</span>
+        <time id="working-date">—</time>
+      </div>
+      <button type="button" class="app-btn" id="advance-day-btn" disabled>Следующий день</button>
+    </div>
+  </header>
+
+  <main id="tm-app-base">
+    <div id="app-message" class="app-message" role="status" hidden></div>
+    <div class="shop-layout">
+      <section class="orders-panel" aria-labelledby="orders-title">
+        <header class="panel-header">
+          <div>
+            <h2 id="orders-title">Список заказов</h2>
+            <p id="orders-count" class="panel-note" hidden></p>
+          </div>
+          <div class="panel-controls">
+            <button type="button" class="app-btn app-btn-secondary" id="refresh-btn">Обновить</button>
+            <button type="button" class="app-btn" id="add-order-btn" disabled>Добавить заказ</button>
+          </div>
+        </header>
+        <p id="orders-empty" class="orders-empty">Загрузка заказов…</p>
+        <ol class="tasklists-container" id="orders-list"></ol>
+      </section>
+
+      <aside class="stock-panel" aria-labelledby="stock-title">
+        <h2 id="stock-title">Остатки цветов</h2>
+        <table class="stock-table">
+          <thead>
+            <tr>
+              <th scope="col">Цветок</th>
+              <th scope="col">Доступно</th>
+              <th scope="col">В заказах</th>
+            </tr>
+          </thead>
+          <tbody id="flowers-list"></tbody>
+        </table>
+      </aside>
+    </div>
+  </main>
+
+  <template id="order-template">
+    <li class="tasklist">
+      <div class="order-header">
+        <div>
+          <time class="order-date"></time>
+          <h3 class="tasklist-name"></h3>
+        </div>
+        <div class="task-controls order-controls">
+          <button type="button" class="task-btn edit" title="Редактировать заказ" aria-label="Редактировать заказ">
+            <img src="./assets/edit.svg" alt="">
+          </button>
+          <button type="button" class="task-btn delete" title="Удалить заказ" aria-label="Удалить заказ">
+            <img src="./assets/delete-button.svg" alt="">
+          </button>
+        </div>
+      </div>
+      <p class="positions-empty" hidden>В заказе пока нет позиций.</p>
+      <ul class="tasks-container" aria-label="Позиции заказа"></ul>
+      <button type="button" class="add-task-btn">Добавить позицию</button>
+    </li>
+  </template>
+
+  <template id="item-template">
+    <li class="task">
+      <h4 class="task-name"></h4>
+      <div class="task-controls">
+        <button type="button" class="task-btn move-forward" title="Перенести позицию" aria-label="Перенести позицию">
+          <img src="./assets/right-arrow.svg" alt="">
+        </button>
+        <button type="button" class="task-btn edit" title="Редактировать позицию" aria-label="Редактировать позицию">
+          <img src="./assets/edit.svg" alt="">
+        </button>
+        <button type="button" class="task-btn delete" title="Удалить позицию" aria-label="Удалить позицию">
+          <img src="./assets/delete-button.svg" alt="">
+        </button>
+      </div>
+    </li>
+  </template>
+
+  <dialog id="order-dialog" aria-labelledby="order-dialog-title">
+    <form>
+      <h2 id="order-dialog-title">Добавить заказ</h2>
+      <label>ФИО заказчика
+        <input type="text" name="customerName" required maxlength="200" autocomplete="off" autofocus>
+      </label>
+      <label>Дата заказа
+        <input type="date" name="orderDate" required>
+      </label>
+      <p class="app-message app-message-warning form-message" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="app-btn app-btn-secondary cancel-btn">Отмена</button>
+        <button type="submit" class="app-btn">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="item-dialog" aria-labelledby="item-dialog-title">
+    <form>
+      <h2 id="item-dialog-title">Добавить позицию</h2>
+      <label>Вид цветка
+        <select name="flowerId" required autofocus></select>
+      </label>
+      <label>Количество цветов
+        <input type="number" name="quantity" required min="1" max="4294967295" step="1" inputmode="numeric">
+      </label>
+      <p class="app-message app-message-warning form-message" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="app-btn app-btn-secondary cancel-btn">Отмена</button>
+        <button type="submit" class="app-btn">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="move-dialog" aria-labelledby="move-dialog-title">
+    <form>
+      <h2 id="move-dialog-title">Перенести позицию</h2>
+      <p class="move-item-name"></p>
+      <label>Заказ назначения
+        <select name="orderId" required autofocus></select>
+      </label>
+      <p class="app-message app-message-warning form-message" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="app-btn app-btn-secondary cancel-btn">Отмена</button>
+        <button type="submit" class="app-btn">Перенести</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+
+</html>

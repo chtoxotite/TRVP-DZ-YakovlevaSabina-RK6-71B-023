@@ -1,0 +1,63 @@
+CREATE DATABASE  IF NOT EXISTS `trvp_023` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `trvp_023`;
+-- MySQL dump 10.13  Distrib 8.0.41, for Win64 (x86_64)
+--
+-- Host: localhost    Database: trvp_023
+-- ------------------------------------------------------
+-- Server version	8.0.41
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Dumping data for table `flowers`
+--
+
+LOCK TABLES `flowers` WRITE;
+/*!40000 ALTER TABLE `flowers` DISABLE KEYS */;
+INSERT INTO `flowers` VALUES (1,'Роза',60),(2,'Тюльпан',45),(3,'Пион',30),(4,'Хризантема',40),(5,'Альстромерия',25),(6,'Гербера',35);
+/*!40000 ALTER TABLE `flowers` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Dumping data for table `id_sequences`
+--
+
+LOCK TABLES `id_sequences` WRITE;
+/*!40000 ALTER TABLE `id_sequences` DISABLE KEYS */;
+INSERT INTO `id_sequences` VALUES ('item',0),('order',0);
+/*!40000 ALTER TABLE `id_sequences` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Dumping data for table `shop_state`
+--
+
+LOCK TABLES `shop_state` WRITE;
+/*!40000 ALTER TABLE `shop_state` DISABLE KEYS */;
+INSERT INTO `shop_state` VALUES (1,'2026-12-31');
+/*!40000 ALTER TABLE `shop_state` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-12-31 14:39:47
+
+SELECT REPLACE(TO_BASE64(VARIABLE_VALUE), CHAR(10), '') AS server_public_key
+FROM performance_schema.global_status
+WHERE LOWER(VARIABLE_NAME) = 'caching_sha2_password_rsa_public_key';

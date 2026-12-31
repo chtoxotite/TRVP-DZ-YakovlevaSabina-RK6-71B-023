@@ -1,0 +1,433 @@
+/* fonts */
+@font-face {
+  font-family: 'Fira Sans';
+  src: local('Fira Sans'), url(./fonts/FiraSans-Regular.ttf);
+  font-display: swap;
+}
+
+:root {
+  --tm-app-font-family: 'Fira Sans', Arial, sans-serif;
+  --tm-app-header-font-size: clamp(32px, 4vw, 52px);
+  --tm-app-tasklist-font-size-large: 20px;
+  --tm-app-tasklist-font-size-medium: 16px;
+  --tm-app-stock-width: 334px;
+}
+
+/* colors */
+:root {
+  --tm-app-cp-cream-10: #fffdf8;
+  --tm-app-cp-sage-10: #f1f6ee;
+  --tm-app-cp-sage-20: #e2ebdf;
+  --tm-app-cp-sage-30: #cfddcd;
+  --tm-app-cp-sage-50: #496d59;
+  --tm-app-cp-sage-70: #315746;
+  --tm-app-cp-sage-90: #25352d;
+  --tm-app-cp-rose-10: #faf0f3;
+  --tm-app-cp-rose-20: #ecd7df;
+  --tm-app-cp-rose-bg: #f3dfe7;
+  --tm-app-cp-rose-50: #a64b6e;
+  --tm-app-cp-rose-70: #87435c;
+  --tm-app-cp-white: #ffffff;
+  --tm-app-cp-grey-50: #565f54;
+  --tm-app-cp-outline: #818d7c;
+  --tm-app-cp-shadow: #25352d1f;
+  --tm-app-cp-backdrop: #25352d77;
+  --tm-app-cp-warning-bg: #fff0cf;
+  --tm-app-cp-warning-text: #663d12;
+}
+
+/* theme */
+:root {
+  --tm-app-body-bg-start: var(--tm-app-cp-sage-20);
+  --tm-app-body-bg-end: var(--tm-app-cp-rose-bg);
+  --tm-app-header-text-color: var(--tm-app-cp-sage-70);
+  --tm-app-tasklist-header-text-color: var(--tm-app-cp-sage-90);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--tm-app-cp-sage-90);
+  background: linear-gradient(155deg, var(--tm-app-body-bg-start), var(--tm-app-body-bg-end));
+  background-attachment: fixed;
+  font: 16px/1.45 var(--tm-app-font-family);
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tm-app-cp-rose-50);
+  outline-offset: 3px;
+}
+
+#tm-app-header, #tm-app-base {
+  width: min(1512px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(14px, 4vw, 64px);
+}
+
+#tm-app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 30px;
+  flex-wrap: wrap;
+  padding-block: clamp(24px, 5vh, 60px) 25px;
+  color: var(--tm-app-header-text-color);
+
+  & #tm-app-name {
+    font-size: var(--tm-app-header-font-size);
+    line-height: 1.05;
+  }
+}
+
+.shop-name {
+  margin-bottom: 5px;
+  color: var(--tm-app-cp-rose-70);
+  font-size: 15px;
+}
+
+#tm-app-header-right-block, .panel-controls, .dialog-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#tm-app-header-right-block {
+  width: min(100%, var(--tm-app-stock-width));
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.working-date {
+  display: grid;
+  font-size: 14px;
+
+  & time {
+    color: var(--tm-app-cp-sage-90);
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.app-btn {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--tm-app-cp-rose-70);
+  color: var(--tm-app-cp-white);
+  font-weight: 600;
+
+  &:hover:enabled {
+    background: var(--tm-app-cp-rose-50);
+  }
+}
+
+#advance-day-btn {
+  background: var(--tm-app-cp-sage-70);
+
+  &:hover:enabled {
+    background: var(--tm-app-cp-sage-50);
+  }
+}
+
+.app-btn-secondary {
+  border-color: var(--tm-app-cp-sage-30);
+  background: var(--tm-app-cp-cream-10);
+  color: var(--tm-app-cp-sage-70);
+
+  &:hover:enabled {
+    background: var(--tm-app-cp-sage-10);
+  }
+}
+
+#tm-app-base {
+  padding-bottom: 40px;
+}
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, var(--tm-app-stock-width));
+  align-items: start;
+  gap: 18px;
+}
+
+.orders-panel, .stock-panel, dialog {
+  border: 1px solid var(--tm-app-cp-cream-10);
+  border-radius: 14px;
+  background: var(--tm-app-cp-cream-10);
+  box-shadow: 0 3px 12px var(--tm-app-cp-shadow);
+}
+
+.orders-panel, .stock-panel {
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-header h2, .stock-panel h2, dialog h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.panel-note {
+  margin-top: 3px;
+  color: var(--tm-app-cp-grey-50);
+  font-size: 14px;
+}
+
+.orders-empty, .positions-empty {
+  color: var(--tm-app-cp-grey-50);
+}
+
+.orders-empty {
+  padding: 23px 14px;
+  border: 1px dashed var(--tm-app-cp-rose-20);
+  border-radius: 9px;
+  text-align: center;
+}
+
+.tasklists-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 12px;
+
+  & > .tasklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--tm-app-cp-rose-20);
+    border-radius: 10px;
+    background: var(--tm-app-cp-rose-10);
+  }
+}
+
+.order-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.order-date {
+  color: var(--tm-app-cp-rose-70);
+  font-size: 14px;
+}
+
+.tasklist-name {
+  color: var(--tm-app-tasklist-header-text-color);
+  overflow-wrap: anywhere;
+  font-size: var(--tm-app-tasklist-font-size-large);
+  line-height: 1.2;
+}
+
+.tasks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  & > .task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--tm-app-cp-rose-20);
+    border-radius: 8px;
+    background: var(--tm-app-cp-white);
+  }
+}
+
+.task-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--tm-app-tasklist-font-size-medium);
+  font-weight: 600;
+}
+
+.task-controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+
+  & > .task-btn {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+
+    &:hover:enabled {
+      background: var(--tm-app-cp-rose-20);
+    }
+
+    & > img {
+      width: 17px;
+      height: 17px;
+    }
+  }
+}
+
+.add-task-btn {
+  width: 100%;
+  padding: 6px 10px;
+  min-height: 40px;
+  border: 1px solid var(--tm-app-cp-rose-20);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tm-app-cp-rose-70);
+  text-align: left;
+
+  &:hover {
+    background: var(--tm-app-cp-rose-20);
+  }
+}
+
+.stock-panel {
+  background: var(--tm-app-cp-sage-10);
+  border-color: var(--tm-app-cp-sage-30);
+}
+
+.stock-panel h2 {
+  margin-bottom: 12px;
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+
+  & th, & td {
+    padding: 7px 0 7px 8px;
+    border-bottom: 1px solid var(--tm-app-cp-sage-30);
+  }
+
+  & th:first-child {
+    padding-left: 0;
+    text-align: left;
+  }
+
+  & thead th {
+    color: var(--tm-app-cp-grey-50);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  & tbody th {
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  & tbody td:nth-child(2) {
+    color: var(--tm-app-cp-sage-70);
+    font-weight: 600;
+  }
+}
+
+.app-message {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--tm-app-cp-sage-10);
+  color: var(--tm-app-cp-sage-90);
+}
+
+.app-message-warning {
+  background: var(--tm-app-cp-warning-bg);
+  color: var(--tm-app-cp-warning-text);
+}
+
+dialog {
+  width: min(460px, calc(100% - 24px));
+  padding: 22px;
+  color: var(--tm-app-cp-sage-90);
+
+  &::backdrop {
+    background: var(--tm-app-cp-backdrop);
+  }
+
+  & form, & label {
+    display: grid;
+    gap: 6px;
+  }
+
+  & form {
+    gap: 14px;
+  }
+
+  & input, & select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--tm-app-cp-outline);
+    border-radius: 7px;
+    background: var(--tm-app-cp-white);
+    color: inherit;
+  }
+
+  & .form-message {
+    margin-bottom: 0;
+  }
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  #tm-app-header-right-block {
+    width: auto;
+    justify-content: flex-start;
+  }
+
+  .shop-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
